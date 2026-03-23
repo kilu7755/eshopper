@@ -1,0 +1,117 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Profile</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f6f6f6;
+            min-height: 100vh;
+        }
+
+        .profile-container {
+            max-width: 700px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #d9a6a0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .profile-header h2 {
+            margin: 0;
+            color: #333;
+        }
+
+        .profile-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            font-size: 15px;
+        }
+
+        .profile-info div {
+            background: #fafafa;
+            padding: 12px;
+            border-radius: 6px;
+        }
+
+        .profile-info strong {
+            color: #555;
+        }
+
+        .profile-actions {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .profile-actions a {
+            text-decoration: none;
+            padding: 10px 20px;
+            background: #d9a6a0;
+            color: #000;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .profile-actions a.logout {
+            background: #eee;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<div class="profile-container">
+    <div class="profile-header">
+        <div class="avatar">
+            {{ current_user.current_username|slice:":1"|upper }}
+        </div>
+        <div>
+            <h2>{{ current_user.full_name }}</h2>
+            <p>@{{ current_user.username }}</p>
+        </div>
+    </div>
+
+    <div class="profile-info">
+        <div><strong>Email:</strong> {{ current_user.email }}</div>
+        <!-- <div><strong>Country:</strong> {{ current_user.country }}</div>
+        <div><strong>Gender:</strong> {{ current_user.gender }}</div> -->
+        <div><strong>Joined:</strong> {{ current_user.created_at|date:"d M Y" }}</div>
+    </div>
+
+    <div class="profile-actions">
+        <a href="{% url 'index' %}">Home</a>
+        <a href="{% url 'logout' %}" class="logout">Logout</a>
+    </div>
+</div>
+
+</body>
+</html> 
+
+
